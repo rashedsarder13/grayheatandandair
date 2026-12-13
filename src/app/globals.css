@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/*
+ * Palette taken from the Gray Heating & Air logo:
+ *   ink    – the badge's black field
+ *   cool   – the teal → blue "air" swoosh
+ *   heat   – the red "heating" flame
+ *   gray   – the light-gray band (and the family name)
+ */
+@theme {
+  --color-ink: #0b0d10;
+  --color-ink-2: #12161b;
+  --color-ink-3: #1b2028;
+  --color-ink-4: #262c36;
+
+  --color-steel-50: #f6f7f8;
+  --color-steel-100: #eceef1;
+  --color-steel-200: #dcdfe4;
+  --color-steel-300: #c4c8cf;
+  --color-steel-400: #9aa1ab;
+  --color-steel-500: #6f7782;
+  --color-steel-600: #555c66;
+  --color-steel-700: #3d434c;
+
+  --color-cool-300: #6fe0e4;
+  --color-cool-400: #36c8d3;
+  --color-cool-500: #3a86ec;
+  --color-cool-600: #2b68d4;
+  --color-cool-700: #2152ad;
+
+  --color-heat-400: #ef5a64;
+  --color-heat-500: #d8323f;
+  --color-heat-600: #bb2532;
+  --color-heat-700: #971b27;
+
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-brand: var(--font-marcellus), ui-serif, Georgia, serif;
+
+  --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-cool-500;
+  }
+
+  ::selection {
+    @apply bg-cool-400/30;
+  }
+}
+
+@layer components {
+  /* Signature "temperature bar": cool on the left, heat on the right. */
+  .temp-bar {
+    display: block;
+    height: 3px;
+    width: 3rem;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      var(--color-cool-400) 0%,
+      var(--color-cool-500) 55%,
+      var(--color-heat-500) 55%,
+      var(--color-heat-500) 100%
+    );
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-3 font-display text-xs font-semibold tracking-[0.18em] uppercase;
+  }
+
+  .grid-texture {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+/* Scroll-linked reveal where supported; content is always visible otherwise. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
